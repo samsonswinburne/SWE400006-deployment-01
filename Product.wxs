@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?define SourceDir="..\please_hd_please\bin\Release\net9.0\win-x64\publish" ?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+	<Product Id="*" Name="SampleApp" Language="1033" Version="1.0.0.0" Manufacturer="Me" UpgradeCode="14b77bff-295e-4cc5-995c-b7a0f60dc998">
+		<Package InstallerVersion="200" Compressed="yes" InstallScope="perMachine" Platform="x64" />
+
+		<MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
+		<MediaTemplate />
+
+		<Feature Id="ProductFeature" Title="SampleApp" Level="1">
+			<ComponentGroupRef Id="ProductComponents" />
+		</Feature>
+	</Product>
+
+	<Fragment>
+		<Directory Id="TARGETDIR" Name="SourceDir">
+			<Directory Id="ProgramFiles64Folder">
+				<Directory Id="INSTALLFOLDER" Name="SampleApp" />
+			</Directory>
+		</Directory>
+	</Fragment>
+
+	<Fragment>
+
+		<ComponentGroup Id="ProductComponents" Directory="INSTALLFOLDER">
+
+			<Component Id="MainExecutable" Guid="*" Win64="yes">
+				<File
+                    Id="SampleAppEXE"
+                    Source="$(var.SourceDir)\SampleApp.exe"
+                    KeyPath="yes" />
+			</Component>
+
+			<Component Id="MainDLL" Guid="*" Win64="yes">
+				<File
+                    Id="SampleAppDLL"
+                    Source="$(var.SourceDir)\SampleApp.dll" />
+			</Component>
+
+			<Component Id="RuntimeConfig" Guid="*" Win64="yes">
+				<File
+                    Id="SampleAppRuntimeConfig"
+                    Source="$(var.SourceDir)\SampleApp.runtimeconfig.json" />
+			</Component>
+
+			<Component Id="DepsFile" Guid="*" Win64="yes">
+				<File
+                    Id="SampleAppDeps"
+                    Source="$(var.SourceDir)\SampleApp.deps.json" />
+			</Component>
+			<Component Id="SilkDotNet" Guid="87d428aa-303e-4797-927d-45993413b113" Win64="yes">
+				<File Id="SilkDotNetCore" Source="$(var.SourceDir)\Silk.NET.Core.dll" KeyPath="yes"/>
+				
+				<File Id="SilkDotNetMaths" Source="$(var.SourceDir)\Silk.NET.Maths.dll"/>
+				<File Id="SilkDotNetSDL" Source="$(var.SourceDir)\Silk.NET.SDL.dll"/>
+			</Component>
+
+		</ComponentGroup>
+
+	</Fragment>
+</Wix>
